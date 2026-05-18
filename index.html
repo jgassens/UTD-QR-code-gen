@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UTD QR Code Generator</title>
+    <meta
+      name="description"
+      content="A small static web app for generating high-resolution UT Dallas themed QR code PNG files."
+    >
+    <link rel="stylesheet" href="style.css">
+    <script defer src="assets/qrcodegen-v1.8.0-es6.js"></script>
+    <script defer src="assets/utd-qr-generator.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-lockup" aria-label="UT Dallas QR Code Generator">
+        <img src="assets/utd-emblem.svg" alt="" width="40" height="40">
+        <span>UTD QR Code Generator</span>
+      </div>
+      <span class="utility-label">Static PNG export</span>
+    </header>
+
+    <main class="app-shell">
+      <section class="control-pane" aria-labelledby="utd-qr-title">
+        <p class="section-label">UT Dallas colors</p>
+        <h1 id="utd-qr-title">Generate a branded QR code.</h1>
+        <p class="lead">
+          Paste a destination URL, choose the output size, and download a high-resolution PNG with orange finder blocks, green data modules, and the UTD emblem in the center.
+        </p>
+
+        <form class="qr-controls" id="utd-qr-form">
+          <label class="field">
+            <span>Destination URL</span>
+            <input
+              id="utd-url-input"
+              name="url"
+              type="text"
+              inputmode="url"
+              autocomplete="url"
+              spellcheck="false"
+              value="https://www.utdallas.edu/"
+              placeholder="https://example.com"
+              required
+            >
+          </label>
+
+          <div class="control-grid">
+            <label class="field">
+              <span>PNG size</span>
+              <select id="utd-size-select" name="size">
+                <option value="1024">1024 px</option>
+                <option value="2048" selected>2048 px</option>
+                <option value="3072">3072 px</option>
+                <option value="4096">4096 px</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Center mark</span>
+              <select id="utd-badge-select" name="badge">
+                <option value="0.15">Small</option>
+                <option value="0.18" selected>Standard</option>
+                <option value="0.21">Large</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button class="button primary" type="submit">Generate</button>
+            <button class="button" id="utd-download-button" type="button">Download PNG</button>
+          </div>
+
+          <p class="status" id="utd-status" role="status" aria-live="polite">
+            High error correction is used so the centered mark stays scan-friendly.
+          </p>
+        </form>
+      </section>
+
+      <section class="preview-pane" aria-label="QR code preview">
+        <div class="preview-head">
+          <span>Preview</span>
+          <span id="utd-qr-meta">Waiting for URL</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="utd-qr-canvas" width="1024" height="1024" aria-label="Generated UTD-themed QR code"></canvas>
+        </div>
+        <div class="swatch-row" aria-label="UT Dallas colors used">
+          <span><i class="orange"></i>Orange #e87500</span>
+          <span><i class="green"></i>Green #154734</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Unofficial utility.</span>
+      <nav aria-label="References">
+        <a href="https://brand.utdallas.edu/graphics-visual-identity/color-palette/">UTD colors</a>
+        <a href="https://commons.wikimedia.org/wiki/File:UT_Dallas_2_Color_Emblem_-_SVG_Brand_Identity_File.svg">Emblem source</a>
+      </nav>
+    </footer>
+  </body>
+</html>
