@@ -174,7 +174,12 @@ h1 {
   border-color: var(--danger);
 }
 
-.control-grid,
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.8rem;
+}
+
 .button-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
