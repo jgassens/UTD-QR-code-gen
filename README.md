@@ -9,7 +9,7 @@ The app runs entirely in the browser. The URL you enter is encoded locally into 
 - Accepts any `http` or `https` URL.
 - Adds `https://` automatically when a scheme is omitted.
 - Uses UT Dallas orange for the QR finder blocks and UT Dallas green for the data modules.
-- Places the UT Dallas emblem in a white center badge.
+- Draws the UT Dallas emblem as a transparent center mark.
 - Exports PNG files at 1024, 2048, 3072, or 4096 px.
 - Uses high QR error correction to improve scan tolerance with the center mark.
 
@@ -19,7 +19,7 @@ The app runs entirely in the browser. The URL you enter is encoded locally into 
 - `style.css` - standalone page styling.
 - `assets/utd-qr-generator.js` - QR rendering and PNG download logic.
 - `assets/qrcodegen-v1.8.0-es6.js` - vendored QR encoder from Project Nayuki.
-- `assets/utd-emblem.svg` - UT Dallas emblem used in the center badge.
+- `assets/utd-emblem.svg` - UT Dallas emblem used as the transparent center mark.
 
 ## Local Use
 
